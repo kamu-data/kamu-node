@@ -41,7 +41,7 @@ use kamu_auth_rebac_services::{
     DefaultDatasetProperties,
     RebacServiceImpl,
 };
-use messaging_outbox::{Outbox, OutboxExt, OutboxImmediateImpl, register_message_dispatcher};
+use messaging_outbox::{MessageDispatcherT, Outbox, OutboxExt, OutboxImmediateImpl};
 use pretty_assertions::assert_eq;
 use time_source::SystemTimeSourceDefault;
 
@@ -114,10 +114,7 @@ impl AccessTokenLifecycleNotifierHarness {
 
         NoOpDatabasePlugin::init_database_components(&mut b);
 
-        register_message_dispatcher::<AccessTokenLifecycleMessage>(
-            &mut b,
-            MESSAGE_PRODUCER_KAMU_ACCESS_TOKEN_SERVICE,
-        );
+        b.add::<MessageDispatcherT<AccessTokenLifecycleMessage>>();
 
         let catalog = b.build();
 

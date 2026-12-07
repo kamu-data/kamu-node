@@ -44,6 +44,11 @@ framework foundation and supervised background agents.
 - On SIGINT / SIGTERM (or the e2e shutdown route) the server stops accepting requests and gives
   in-flight requests and background agents `backgroundAgents.shutdownTimeout` to finish, instead of
   dropping the agents at once; a second signal exits immediately
+- Upgraded `dill` to `0.18`; outbox message dispatchers are registered as generic components
+### Fixed
+- On Postgres, a resource whose reconciliation fails on a database error now shows `Failed` (or
+  `Degraded`) with that error in its status. Before, it stayed `Reconciling`, and the log showed
+  only "current transaction is aborted" instead of the real cause
 
 ## [0.96.0] - 2026-11-23
 ### Upstream [kamu `0.273.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.273.0)

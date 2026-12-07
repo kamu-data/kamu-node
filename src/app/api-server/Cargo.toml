@@ -47,7 +47,7 @@ query-extensions-json = [
 
 
 [dependencies]
-dill = { version = "0.17", default-features = false, features = [
+dill = { version = "0.18", default-features = false, features = [
     "nightly",
 ] }
 
