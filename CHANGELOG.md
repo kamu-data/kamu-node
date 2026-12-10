@@ -16,10 +16,9 @@ Recommendation: for ease of reading, use the following format:
 -->
 
 ## [Unreleased]
-### Upstream [kamu `epic/task-iac-stage-1`](https://github.com/kamu-data/kamu-cli/pull/1808)
+### Upstream [kamu `0.274.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.274.0)
 IaC Task System Stage 1 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource
-framework foundation and supervised background agents.
-Includes kamu `0.273.1`.
+framework foundation and supervised background agents. Includes kamu `0.273.1`.
 - Resources (`VariableSet`, `SecretSet`, `Storage`) whose reconciliation or deletion is unfinished
   are processed again each time the server starts: a resource left `Reconciling` or `Deleting` by a
   crash is completed instead of staying stuck, and a transient reconciliation failure or a failed
@@ -40,6 +39,7 @@ Includes kamu `0.273.1`.
   in-flight requests and background agents `backgroundAgents.shutdownTimeout` to finish, instead of
   dropping the agents at once; a second signal exits immediately
 - Upgraded `dill` to `0.18`; outbox message dispatchers are registered as generic components
+- Minor dependency updates, aligned with kamu `0.274.0`
 ### Fixed
 - On Postgres, a resource whose reconciliation fails on a database error now shows `Failed` (or
   `Degraded`) with that error in its status. Before, it stayed `Reconciling`, and the log showed
