@@ -221,13 +221,6 @@
           "format": "uint",
           "minimum": 0,
           "type": "integer"
-        },
-        "resourceControllers": {
-          "default": 20,
-          "description": "Resources a resource controller selects at once before processing\nthem. 0 is treated as 1",
-          "format": "uint",
-          "minimum": 0,
-          "type": "integer"
         }
       },
       "type": "object"
@@ -238,13 +231,6 @@
         "outboxConsumers": {
           "default": 8,
           "description": "Outbox consumers running at once, in order per producer, each holding a\npooled connection: e.g. 8 with Postgres, 1 with `SQLite`. 0 is treated\nas 1",
-          "format": "uint",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "resourceControllers": {
-          "default": 1,
-          "description": "Resources each resource controller processes at once, each in\ntransactions of its own: e.g. 4 with Postgres, 1 with `SQLite`. 0 is\ntreated as 1",
           "format": "uint",
           "minimum": 0,
           "type": "integer"
@@ -260,16 +246,14 @@
           "default": {
             "flowActivations": 100,
             "flowSystemEvents": 100,
-            "outboxMessages": 100,
-            "resourceControllers": 20
+            "outboxMessages": 100
           },
           "description": "Batch sizes of agents processing records in batches"
         },
         "concurrency": {
           "$ref": "#/$defs/BackgroundAgentsConcurrencyConfig",
           "default": {
-            "outboxConsumers": 8,
-            "resourceControllers": 1
+            "outboxConsumers": 8
           },
           "description": "Concurrency limits of agents processing records in parallel"
         },
@@ -282,22 +266,6 @@
           "$ref": "#/$defs/DurationString",
           "default": "20ms",
           "description": "How long agents absorb a burst of change signals before processing"
-        },
-        "resourceControllers": {
-          "$ref": "#/$defs/BackgroundAgentsResourceControllersConfig",
-          "default": {
-            "failureBackoff": {
-              "backoffType": "Exponential",
-              "maxDelay": "5m",
-              "minDelay": "1s"
-            },
-            "loopRestartBackoff": {
-              "backoffType": "Exponential",
-              "maxDelay": "1m",
-              "minDelay": "1s"
-            }
-          },
-          "description": "Retry delays of the resource controller runtime"
         },
         "restartBackoff": {
           "$ref": "#/$defs/RestartBackoffConfig",
@@ -312,30 +280,6 @@
           "$ref": "#/$defs/DurationString",
           "default": "10s",
           "description": "How long background agents and in-flight API requests get to finish\non a shutdown, before they are aborted"
-        }
-      },
-      "type": "object"
-    },
-    "BackgroundAgentsResourceControllersConfig": {
-      "additionalProperties": false,
-      "properties": {
-        "failureBackoff": {
-          "$ref": "#/$defs/ResourceControllerFailureBackoffConfig",
-          "default": {
-            "backoffType": "Exponential",
-            "maxDelay": "5m",
-            "minDelay": "1s"
-          },
-          "description": "Delay before a resource whose processing failed is processed again,\ngrowing with consecutive failures"
-        },
-        "loopRestartBackoff": {
-          "$ref": "#/$defs/RestartBackoffConfig",
-          "default": {
-            "backoffType": "Exponential",
-            "maxDelay": "1m",
-            "minDelay": "1s"
-          },
-          "description": "Delay before a failed resource controller loop is restarted, growing\nwith consecutive failures"
         }
       },
       "type": "object"
@@ -682,7 +626,7 @@
           "$ref": "#/$defs/EngineImagesConfig",
           "default": {
             "datafusion": "ghcr.io/kamu-data/engine-datafusion:0.9.0",
-            "flink": "ghcr.io/kamu-data/engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8",
+            "flink": "ghcr.io/kamu-data/engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8",
             "risingwave": "ghcr.io/kamu-data/engine-risingwave:0.3.0",
             "spark": "ghcr.io/kamu-data/engine-spark:0.23.1-spark_3.5.0"
           },
@@ -785,7 +729,7 @@
           "type": "string"
         },
         "flink": {
-          "default": "ghcr.io/kamu-data/engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8",
+          "default": "ghcr.io/kamu-data/engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8",
           "description": "UNSTABLE: Flink engine image",
           "type": "string"
         },
@@ -1116,25 +1060,6 @@
               "type": "null"
             }
           ]
-        }
-      },
-      "type": "object"
-    },
-    "ResourceControllerFailureBackoffConfig": {
-      "additionalProperties": false,
-      "description": "Delay before a retry: a function of the attempt number, from `minDelay`\nup to `maxDelay`",
-      "properties": {
-        "backoffType": {
-          "$ref": "#/$defs/RetryPolicyConfigBackoffType",
-          "default": "Exponential"
-        },
-        "maxDelay": {
-          "$ref": "#/$defs/DurationString",
-          "default": "5m"
-        },
-        "minDelay": {
-          "$ref": "#/$defs/DurationString",
-          "default": "1s"
         }
       },
       "type": "object"
@@ -1556,27 +1481,13 @@
         "batching": {
           "flowActivations": 100,
           "flowSystemEvents": 100,
-          "outboxMessages": 100,
-          "resourceControllers": 20
+          "outboxMessages": 100
         },
         "concurrency": {
-          "outboxConsumers": 8,
-          "resourceControllers": 1
+          "outboxConsumers": 8
         },
         "maxListeningTimeout": "2m",
         "minDebounceInterval": "20ms",
-        "resourceControllers": {
-          "failureBackoff": {
-            "backoffType": "Exponential",
-            "maxDelay": "5m",
-            "minDelay": "1s"
-          },
-          "loopRestartBackoff": {
-            "backoffType": "Exponential",
-            "maxDelay": "1m",
-            "minDelay": "1s"
-          }
-        },
         "restartBackoff": {
           "backoffType": "Exponential",
           "maxDelay": "1m",
@@ -1624,7 +1535,7 @@
         },
         "images": {
           "datafusion": "ghcr.io/kamu-data/engine-datafusion:0.9.0",
-          "flink": "ghcr.io/kamu-data/engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8",
+          "flink": "ghcr.io/kamu-data/engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8",
           "risingwave": "ghcr.io/kamu-data/engine-risingwave:0.3.0",
           "spark": "ghcr.io/kamu-data/engine-spark:0.23.1-spark_3.5.0"
         },

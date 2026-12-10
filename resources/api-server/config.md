@@ -26,27 +26,13 @@
   &quot;batching&quot;: {
     &quot;flowActivations&quot;: 100,
     &quot;flowSystemEvents&quot;: 100,
-    &quot;outboxMessages&quot;: 100,
-    &quot;resourceControllers&quot;: 20
+    &quot;outboxMessages&quot;: 100
   },
   &quot;concurrency&quot;: {
-    &quot;outboxConsumers&quot;: 8,
-    &quot;resourceControllers&quot;: 1
+    &quot;outboxConsumers&quot;: 8
   },
   &quot;maxListeningTimeout&quot;: &quot;2m&quot;,
   &quot;minDebounceInterval&quot;: &quot;20ms&quot;,
-  &quot;resourceControllers&quot;: {
-    &quot;failureBackoff&quot;: {
-      &quot;backoffType&quot;: &quot;Exponential&quot;,
-      &quot;maxDelay&quot;: &quot;5m&quot;,
-      &quot;minDelay&quot;: &quot;1s&quot;
-    },
-    &quot;loopRestartBackoff&quot;: {
-      &quot;backoffType&quot;: &quot;Exponential&quot;,
-      &quot;maxDelay&quot;: &quot;1m&quot;,
-      &quot;minDelay&quot;: &quot;1s&quot;
-    }
-  },
   &quot;restartBackoff&quot;: {
     &quot;backoffType&quot;: &quot;Exponential&quot;,
     &quot;maxDelay&quot;: &quot;1m&quot;,
@@ -102,7 +88,7 @@ resource controllers)
   },
   &quot;images&quot;: {
     &quot;datafusion&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-datafusion:0.9.0&quot;,
-    &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8&quot;,
+    &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8&quot;,
     &quot;risingwave&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-risingwave:0.3.0&quot;,
     &quot;spark&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-spark:0.23.1-spark_3.5.0&quot;
   },
@@ -544,17 +530,6 @@ treated as 1
 <td><code class="language-json">100</code></td>
 <td>Outbox messages relayed per transaction. 0 is treated as 1</td>
 </tr>
-<tr>
-<td><code>resourceControllers</code></td>
-<td><code>integer</code></td>
-<td><code class="language-json">20</code></td>
-<td>
-
-Resources a resource controller selects at once before processing
-them. 0 is treated as 1
-
-</td>
-</tr>
 </tbody>
 </table>
 
@@ -575,18 +550,6 @@ as 1
 
 </td>
 </tr>
-<tr>
-<td><code>resourceControllers</code></td>
-<td><code>integer</code></td>
-<td><code class="language-json">1</code></td>
-<td>
-
-Resources each resource controller processes at once, each in
-transactions of its own: e.g. 4 with Postgres, 1 with `SQLite`. 0 is
-treated as 1
-
-</td>
-</tr>
 </tbody>
 </table>
 
@@ -601,8 +564,7 @@ treated as 1
 <td><pre><code class="language-json">{
   &quot;flowActivations&quot;: 100,
   &quot;flowSystemEvents&quot;: 100,
-  &quot;outboxMessages&quot;: 100,
-  &quot;resourceControllers&quot;: 20
+  &quot;outboxMessages&quot;: 100
 }</code></pre></td>
 <td>Batch sizes of agents processing records in batches</td>
 </tr>
@@ -610,8 +572,7 @@ treated as 1
 <td><code>concurrency</code></td>
 <td><a href="#backgroundagentsconcurrencyconfig"><code>BackgroundAgentsConcurrencyConfig</code></a></td>
 <td><pre><code class="language-json">{
-  &quot;outboxConsumers&quot;: 8,
-  &quot;resourceControllers&quot;: 1
+  &quot;outboxConsumers&quot;: 8
 }</code></pre></td>
 <td>Concurrency limits of agents processing records in parallel</td>
 </tr>
@@ -632,23 +593,6 @@ the next flow activation moment regardless of it.
 <td><a href="#durationstring"><code>DurationString</code></a></td>
 <td><code class="language-json">&quot;20ms&quot;</code></td>
 <td>How long agents absorb a burst of change signals before processing</td>
-</tr>
-<tr>
-<td><code>resourceControllers</code></td>
-<td><a href="#backgroundagentsresourcecontrollersconfig"><code>BackgroundAgentsResourceControllersConfig</code></a></td>
-<td><pre><code class="language-json">{
-  &quot;failureBackoff&quot;: {
-    &quot;backoffType&quot;: &quot;Exponential&quot;,
-    &quot;maxDelay&quot;: &quot;5m&quot;,
-    &quot;minDelay&quot;: &quot;1s&quot;
-  },
-  &quot;loopRestartBackoff&quot;: {
-    &quot;backoffType&quot;: &quot;Exponential&quot;,
-    &quot;maxDelay&quot;: &quot;1m&quot;,
-    &quot;minDelay&quot;: &quot;1s&quot;
-  }
-}</code></pre></td>
-<td>Retry delays of the resource controller runtime</td>
 </tr>
 <tr>
 <td><code>restartBackoff</code></td>
@@ -674,44 +618,6 @@ least `maxDelay` resets the count
 
 How long background agents and in-flight API requests get to finish
 on a shutdown, before they are aborted
-
-</td>
-</tr>
-</tbody>
-</table>
-
-## `BackgroundAgentsResourceControllersConfig`
-
-<table>
-<thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr>
-<td><code>failureBackoff</code></td>
-<td><a href="#resourcecontrollerfailurebackoffconfig"><code>ResourceControllerFailureBackoffConfig</code></a></td>
-<td><pre><code class="language-json">{
-  &quot;backoffType&quot;: &quot;Exponential&quot;,
-  &quot;maxDelay&quot;: &quot;5m&quot;,
-  &quot;minDelay&quot;: &quot;1s&quot;
-}</code></pre></td>
-<td>
-
-Delay before a resource whose processing failed is processed again,
-growing with consecutive failures
-
-</td>
-</tr>
-<tr>
-<td><code>loopRestartBackoff</code></td>
-<td><a href="#restartbackoffconfig"><code>RestartBackoffConfig</code></a></td>
-<td><pre><code class="language-json">{
-  &quot;backoffType&quot;: &quot;Exponential&quot;,
-  &quot;maxDelay&quot;: &quot;1m&quot;,
-  &quot;minDelay&quot;: &quot;1s&quot;
-}</code></pre></td>
-<td>
-
-Delay before a failed resource controller loop is restarted, growing
-with consecutive failures
 
 </td>
 </tr>
@@ -1152,7 +1058,7 @@ Base type: `string`
 <td><a href="#engineimagesconfig"><code>EngineImagesConfig</code></a></td>
 <td><pre><code class="language-json">{
   &quot;datafusion&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-datafusion:0.9.0&quot;,
-  &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8&quot;,
+  &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8&quot;,
   &quot;risingwave&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-risingwave:0.3.0&quot;,
   &quot;spark&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-spark:0.23.1-spark_3.5.0&quot;
 }</code></pre></td>
@@ -1270,7 +1176,7 @@ See: [kamu-node#277](https://github.com/kamu-data/kamu-node/issues/277)
 <tr>
 <td><code>flink</code></td>
 <td><code>string</code></td>
-<td><code class="language-json">&quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8&quot;</code></td>
+<td><code class="language-json">&quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8&quot;</code></td>
 <td>UNSTABLE: Flink engine image</td>
 </tr>
 <tr>
@@ -1737,35 +1643,6 @@ Base type: `string`
 <td><code>repoUrl</code></td>
 <td><a href="#urlorpath"><code>UrlOrPath</code></a></td>
 <td><code class="language-json">null</code></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-
-## `ResourceControllerFailureBackoffConfig`
-
-Delay before a retry: a function of the attempt number, from `minDelay`
-up to `maxDelay`
-
-<table>
-<thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr>
-<td><code>backoffType</code></td>
-<td><a href="#retrypolicyconfigbackofftype"><code>RetryPolicyConfigBackoffType</code></a></td>
-<td><code class="language-json">&quot;Exponential&quot;</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>maxDelay</code></td>
-<td><a href="#durationstring"><code>DurationString</code></a></td>
-<td><code class="language-json">&quot;5m&quot;</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>minDelay</code></td>
-<td><a href="#durationstring"><code>DurationString</code></a></td>
-<td><code class="language-json">&quot;1s&quot;</code></td>
 <td></td>
 </tr>
 </tbody>

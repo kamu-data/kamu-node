@@ -460,11 +460,6 @@ pub async fn init_dependencies(
     b.add_value(config.background_agents.outbox_agent_config());
     b.add_value(config.background_agents.flow_system_event_agent_config());
     b.add_value(config.background_agents.flow_agent_activation_config());
-    b.add_value(
-        config
-            .background_agents
-            .resource_controller_runtime_config(),
-    );
 
     // Flow system configuration
     b.add_value(config.flow_system.into_system());
@@ -540,7 +535,6 @@ pub async fn init_dependencies(
     kamu_configuration_services::register_dependencies(&mut b);
     kamu_resources_facade::register_dependencies(&mut b);
     kamu_resources_services::register_dependencies(&mut b);
-    b.add::<kamu_resources_services::ResourceControllerRuntimeImpl>();
     kamu_storage_services::register_dependencies(&mut b);
 
     kamu_auth_rebac_services::register_dependencies(&mut b, true);
