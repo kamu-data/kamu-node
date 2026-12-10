@@ -16,7 +16,7 @@ Recommendation: for ease of reading, use the following format:
 -->
 
 ## [Unreleased]
-### Upstream [kamu `epic/task-iac-stage-1`](https://github.com/kamu-data/kamu-cli/pull/1808)
+### Upstream [kamu `master` (`447a9f097`)](https://github.com/kamu-data/kamu-cli/pull/1808)
 IaC Task System Stage 1 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource
 framework foundation and supervised background agents.
 Includes kamu `0.273.1`.
