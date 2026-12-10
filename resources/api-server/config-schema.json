@@ -266,6 +266,20 @@
           "$ref": "#/$defs/DurationString",
           "default": "20ms",
           "description": "How long agents absorb a burst of change signals before processing"
+        },
+        "restartBackoff": {
+          "$ref": "#/$defs/RestartBackoffConfig",
+          "default": {
+            "backoffType": "Exponential",
+            "maxDelay": "1m",
+            "minDelay": "1s"
+          },
+          "description": "Delay before an agent that failed, panicked or returned early is\nrestarted, growing with consecutive restarts. A run that lasted at\nleast `maxDelay` resets the count"
+        },
+        "shutdownTimeout": {
+          "$ref": "#/$defs/DurationString",
+          "default": "10s",
+          "description": "How long background agents and in-flight API requests get to finish\non a shutdown, before they are aborted"
         }
       },
       "type": "object"
@@ -612,7 +626,7 @@
           "$ref": "#/$defs/EngineImagesConfig",
           "default": {
             "datafusion": "ghcr.io/kamu-data/engine-datafusion:0.9.0",
-            "flink": "ghcr.io/kamu-data/engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8",
+            "flink": "ghcr.io/kamu-data/engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8",
             "risingwave": "ghcr.io/kamu-data/engine-risingwave:0.3.0",
             "spark": "ghcr.io/kamu-data/engine-spark:0.23.1-spark_3.5.0"
           },
@@ -715,7 +729,7 @@
           "type": "string"
         },
         "flink": {
-          "default": "ghcr.io/kamu-data/engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8",
+          "default": "ghcr.io/kamu-data/engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8",
           "description": "UNSTABLE: Flink engine image",
           "type": "string"
         },
@@ -1046,6 +1060,25 @@
               "type": "null"
             }
           ]
+        }
+      },
+      "type": "object"
+    },
+    "RestartBackoffConfig": {
+      "additionalProperties": false,
+      "description": "Delay before a retry: a function of the attempt number, from `minDelay`\nup to `maxDelay`",
+      "properties": {
+        "backoffType": {
+          "$ref": "#/$defs/RetryPolicyConfigBackoffType",
+          "default": "Exponential"
+        },
+        "maxDelay": {
+          "$ref": "#/$defs/DurationString",
+          "default": "1m"
+        },
+        "minDelay": {
+          "$ref": "#/$defs/DurationString",
+          "default": "1s"
         }
       },
       "type": "object"
@@ -1454,9 +1487,15 @@
           "outboxConsumers": 8
         },
         "maxListeningTimeout": "2m",
-        "minDebounceInterval": "20ms"
+        "minDebounceInterval": "20ms",
+        "restartBackoff": {
+          "backoffType": "Exponential",
+          "maxDelay": "1m",
+          "minDelay": "1s"
+        },
+        "shutdownTimeout": "10s"
       },
-      "description": "Background agents configuration (outbox, flow system events, tasks)"
+      "description": "Background agents configuration (outbox, flow system events, tasks,\nresource controllers)"
     },
     "database": {
       "$ref": "#/$defs/DatabaseConfig",
@@ -1496,7 +1535,7 @@
         },
         "images": {
           "datafusion": "ghcr.io/kamu-data/engine-datafusion:0.9.0",
-          "flink": "ghcr.io/kamu-data/engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8",
+          "flink": "ghcr.io/kamu-data/engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8",
           "risingwave": "ghcr.io/kamu-data/engine-risingwave:0.3.0",
           "spark": "ghcr.io/kamu-data/engine-spark:0.23.1-spark_3.5.0"
         },

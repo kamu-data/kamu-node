@@ -433,80 +433,29 @@ pub async fn init_dependencies(
     b.add::<messaging_outbox::OutboxAgentImpl>();
     b.add::<messaging_outbox::OutboxAgentMetrics>();
     b.add::<wakeup_listener::WakeupListenerMetrics>();
+    b.add::<background_agent_host::BackgroundAgentHost>();
+    b.add::<background_agent_host::BackgroundAgentHostMetrics>();
 
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetLifecycleMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_DATASET_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetReferenceMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_DATASET_REFERENCE_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetDependenciesMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_DATASET_DEPENDENCY_GRAPH_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetKeyBlocksMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_DATASET_KEY_BLOCK_UPDATE_HANDLER,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_task_system::TaskProgressMessage>(
-        &mut b,
-        kamu_task_system::MESSAGE_PRODUCER_KAMU_TASK_AGENT,
-    );
-    messaging_outbox::register_message_dispatcher::<
-        kamu_flow_system::FlowConfigurationUpdatedMessage,
-    >(
-        &mut b,
-        kamu_flow_system::MESSAGE_PRODUCER_KAMU_FLOW_CONFIGURATION_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_flow_system::FlowTriggerUpdatedMessage>(
-        &mut b,
-        kamu_flow_system::MESSAGE_PRODUCER_KAMU_FLOW_TRIGGER_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_flow_system::FlowProcessLifecycleMessage>(
-        &mut b,
-        kamu_flow_system::MESSAGE_PRODUCER_KAMU_FLOW_PROCESS_STATE_PROJECTOR,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_accounts::AccessTokenLifecycleMessage>(
-        &mut b,
-        kamu_accounts::MESSAGE_PRODUCER_KAMU_ACCESS_TOKEN_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_accounts::AccountLifecycleMessage>(
-        &mut b,
-        kamu_accounts::MESSAGE_PRODUCER_KAMU_ACCOUNTS_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetExternallyChangedMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_HTTP_ADAPTER,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_auth_rebac::RebacDatasetPropertiesMessage>(
-        &mut b,
-        kamu_auth_rebac::MESSAGE_PRODUCER_KAMU_REBAC_DATASET_PROPERTIES_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_auth_rebac::RebacDatasetRelationsMessage>(
-        &mut b,
-        kamu_auth_rebac::MESSAGE_PRODUCER_KAMU_REBAC_DATASET_RELATIONS_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<
-        kamu_webhooks::WebhookSubscriptionLifecycleMessage,
-    >(
-        &mut b,
-        kamu_webhooks::MESSAGE_PRODUCER_KAMU_WEBHOOK_SUBSCRIPTION_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<
-        kamu_webhooks::WebhookSubscriptionEventChangesMessage,
-    >(
-        &mut b,
-        kamu_webhooks::MESSAGE_PRODUCER_KAMU_WEBHOOK_SUBSCRIPTION_EVENT_CHANGES_SERVICE,
-    );
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetReferenceMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetDependenciesMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetKeyBlocksMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_task_system::TaskProgressMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_flow_system::FlowConfigurationUpdatedMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_flow_system::FlowTriggerUpdatedMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_flow_system::FlowProcessLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_accounts::AccessTokenLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_accounts::AccountLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetExternallyChangedMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_auth_rebac::RebacDatasetPropertiesMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_auth_rebac::RebacDatasetRelationsMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_webhooks::WebhookSubscriptionLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_webhooks::WebhookSubscriptionEventChangesMessage>>();
 
-    messaging_outbox::register_message_dispatcher::<kamu_resources::ResourceLifecycleMessage>(
-        &mut b,
-        kamu_resources::MESSAGE_PRODUCER_KAMU_RESOURCE_SERVICE,
-    );
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_resources::ResourceLifecycleMessage>>();
 
     // Background agents configuration
+    b.add_value(config.background_agents.background_agent_host_config());
     b.add_value(config.background_agents.wakeup_listener_config());
     b.add_value(config.background_agents.outbox_agent_config());
     b.add_value(config.background_agents.flow_system_event_agent_config());

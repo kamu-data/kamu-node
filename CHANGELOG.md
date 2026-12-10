@@ -15,6 +15,38 @@ Recommendation: for ease of reading, use the following format:
 ### Fixed
 -->
 
+## [Unreleased]
+### Upstream [kamu `epic/task-iac-stage-1`](https://github.com/kamu-data/kamu-cli/pull/1808)
+IaC Task System Stage 1 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource
+framework foundation and supervised background agents.
+Includes kamu `0.273.1`.
+- Resources (`VariableSet`, `SecretSet`, `Storage`) whose reconciliation or deletion is unfinished
+  are processed again each time the server starts: a resource left `Reconciling` or `Deleting` by a
+  crash is completed instead of staying stuck, and a transient reconciliation failure or a failed
+  cleanup is retried then, instead of waiting for the next apply or delete
+- The server keeps running when a background agent fails, panics or stops: the agent is logged and
+  restarted after a delay that grows with each consecutive failure, while the API and the other
+  agents keep working. Before, the whole server shut down. A task that panics is marked failed and
+  the next task runs
+- Prometheus metrics: per agent `background_agent_running`, `background_agent_restarts_total` by
+  reason and `background_agent_last_failure_timestamp_seconds`
+### Added
+- Config: `backgroundAgents.restartBackoff` (from 1s, doubling, up to 1m by default) sets the delay
+  before a failed background agent is restarted
+- Config: `backgroundAgents.shutdownTimeout` (default `10s`) bounds how long in-flight HTTP requests
+  and background agents get to finish on a shutdown
+### Changed
+- On SIGINT / SIGTERM (or the e2e shutdown route) the server stops accepting requests and gives
+  in-flight requests and background agents `backgroundAgents.shutdownTimeout` to finish, instead of
+  dropping the agents at once; a second signal exits immediately
+- Upgraded `dill` to `0.18`; outbox message dispatchers are registered as generic components
+### Fixed
+- On Postgres, a resource whose reconciliation fails on a database error now shows `Failed` (or
+  `Degraded`) with that error in its status. Before, it stayed `Reconciling`, and the log showed
+  only "current transaction is aborted" instead of the real cause
+- Flink transforms over large inputs no longer fail with "Heartbeat of TaskManager timed out" (Flink
+  engine v0.18.3)
+
 ## [0.96.0] - 2026-11-23
 ### Upstream [kamu `0.273.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.273.0)
 IaC Task System Stage 0 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): every change

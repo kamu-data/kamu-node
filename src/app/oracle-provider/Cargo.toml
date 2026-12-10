@@ -62,7 +62,7 @@ clap = { version = "4", default-features = false, features = [
     # "env",
     "wrap_help",
 ] }
-dill = { version = "0.17", default-features = false }
+dill = { version = "0.18", default-features = false }
 hex = { version = "0.4" }
 http = { version = "1", default-features = false }
 internal-error = { workspace = true }

@@ -81,7 +81,8 @@ pub struct ApiServerConfig {
     #[config(default)]
     pub source: SourceConfig,
 
-    /// Background agents configuration (outbox, flow system events, tasks)
+    /// Background agents configuration (outbox, flow system events, tasks,
+    /// resource controllers)
     #[config(default)]
     pub background_agents: BackgroundAgentsConfig,
 
@@ -714,6 +715,17 @@ pub struct BackgroundAgentsConfig {
     /// Concurrency limits of agents processing records in parallel
     #[config(default)]
     pub concurrency: BackgroundAgentsConcurrencyConfig,
+
+    /// Delay before an agent that failed, panicked or returned early is
+    /// restarted, growing with consecutive restarts. A run that lasted at
+    /// least `maxDelay` resets the count
+    #[config(default)]
+    pub restart_backoff: RestartBackoffConfig,
+
+    /// How long background agents and in-flight API requests get to finish
+    /// on a shutdown, before they are aborted
+    #[config(default_str = "10s")]
+    pub shutdown_timeout: DurationString,
 }
 
 #[derive(setty::Config, setty::Default)]
@@ -742,7 +754,38 @@ pub struct BackgroundAgentsConcurrencyConfig {
     pub outbox_consumers: usize,
 }
 
+/// Delay before a retry: a function of the attempt number, from `minDelay`
+/// up to `maxDelay`
+#[derive(setty::Config, setty::Default)]
+pub struct RestartBackoffConfig {
+    #[config(default = RetryPolicyConfigBackoffType::Exponential)]
+    pub backoff_type: RetryPolicyConfigBackoffType,
+
+    #[config(default_str = "1s")]
+    pub min_delay: DurationString,
+
+    #[config(default_str = "1m")]
+    pub max_delay: DurationString,
+}
+
+impl RestartBackoffConfig {
+    pub fn into_system(&self) -> retry_backoff::RetryBackoff {
+        retry_backoff::RetryBackoff {
+            backoff_type: self.backoff_type.into(),
+            min_delay: self.min_delay.into(),
+            max_delay: Some(self.max_delay.into()),
+        }
+    }
+}
+
 impl BackgroundAgentsConfig {
+    pub fn background_agent_host_config(&self) -> background_agent_host::BackgroundAgentHostConfig {
+        background_agent_host::BackgroundAgentHostConfig {
+            restart_backoff: self.restart_backoff.into_system(),
+            shutdown_timeout: self.shutdown_timeout.into(),
+        }
+    }
+
     pub fn wakeup_listener_config(&self) -> wakeup_listener::WakeupListenerConfig {
         wakeup_listener::WakeupListenerConfig {
             min_debounce_interval: self.min_debounce_interval.into(),
@@ -848,7 +891,7 @@ pub struct RetryPolicyConfig {
     pub backoff_type: Option<RetryPolicyConfigBackoffType>,
 }
 
-#[derive(setty::Config)]
+#[derive(setty::Config, Copy)]
 pub enum RetryPolicyConfigBackoffType {
     Fixed,
     Linear,
@@ -856,25 +899,24 @@ pub enum RetryPolicyConfigBackoffType {
     ExponentialWithJitter,
 }
 
+impl From<RetryPolicyConfigBackoffType> for retry_backoff::RetryBackoffType {
+    fn from(value: RetryPolicyConfigBackoffType) -> Self {
+        match value {
+            RetryPolicyConfigBackoffType::Fixed => Self::Fixed,
+            RetryPolicyConfigBackoffType::Linear => Self::Linear,
+            RetryPolicyConfigBackoffType::Exponential => Self::Exponential,
+            RetryPolicyConfigBackoffType::ExponentialWithJitter => Self::ExponentialWithJitter,
+        }
+    }
+}
+
 impl RetryPolicyConfig {
     pub fn into_system(&self) -> kamu_flow_system::RetryPolicy {
         kamu_flow_system::RetryPolicy::new(
             self.max_attempts.unwrap_or(0),
             self.min_delay_secs.unwrap_or(0),
-            match self.backoff_type {
-                Some(RetryPolicyConfigBackoffType::Exponential) => {
-                    kamu_flow_system::RetryBackoffType::Exponential
-                }
-                Some(RetryPolicyConfigBackoffType::Linear) => {
-                    kamu_flow_system::RetryBackoffType::Linear
-                }
-                Some(RetryPolicyConfigBackoffType::ExponentialWithJitter) => {
-                    kamu_flow_system::RetryBackoffType::ExponentialWithJitter
-                }
-                Some(RetryPolicyConfigBackoffType::Fixed) | None => {
-                    kamu_flow_system::RetryBackoffType::Fixed
-                }
-            },
+            self.backoff_type
+                .map_or(retry_backoff::RetryBackoffType::Fixed, Into::into),
         )
     }
 }

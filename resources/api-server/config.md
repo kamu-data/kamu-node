@@ -32,9 +32,20 @@
     &quot;outboxConsumers&quot;: 8
   },
   &quot;maxListeningTimeout&quot;: &quot;2m&quot;,
-  &quot;minDebounceInterval&quot;: &quot;20ms&quot;
+  &quot;minDebounceInterval&quot;: &quot;20ms&quot;,
+  &quot;restartBackoff&quot;: {
+    &quot;backoffType&quot;: &quot;Exponential&quot;,
+    &quot;maxDelay&quot;: &quot;1m&quot;,
+    &quot;minDelay&quot;: &quot;1s&quot;
+  },
+  &quot;shutdownTimeout&quot;: &quot;10s&quot;
 }</code></pre></td>
-<td>Background agents configuration (outbox, flow system events, tasks)</td>
+<td>
+
+Background agents configuration (outbox, flow system events, tasks,
+resource controllers)
+
+</td>
 </tr>
 <tr>
 <td><code>database</code></td>
@@ -77,7 +88,7 @@
   },
   &quot;images&quot;: {
     &quot;datafusion&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-datafusion:0.9.0&quot;,
-    &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8&quot;,
+    &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8&quot;,
     &quot;risingwave&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-risingwave:0.3.0&quot;,
     &quot;spark&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-spark:0.23.1-spark_3.5.0&quot;
   },
@@ -583,6 +594,33 @@ the next flow activation moment regardless of it.
 <td><code class="language-json">&quot;20ms&quot;</code></td>
 <td>How long agents absorb a burst of change signals before processing</td>
 </tr>
+<tr>
+<td><code>restartBackoff</code></td>
+<td><a href="#restartbackoffconfig"><code>RestartBackoffConfig</code></a></td>
+<td><pre><code class="language-json">{
+  &quot;backoffType&quot;: &quot;Exponential&quot;,
+  &quot;maxDelay&quot;: &quot;1m&quot;,
+  &quot;minDelay&quot;: &quot;1s&quot;
+}</code></pre></td>
+<td>
+
+Delay before an agent that failed, panicked or returned early is
+restarted, growing with consecutive restarts. A run that lasted at
+least `maxDelay` resets the count
+
+</td>
+</tr>
+<tr>
+<td><code>shutdownTimeout</code></td>
+<td><a href="#durationstring"><code>DurationString</code></a></td>
+<td><code class="language-json">&quot;10s&quot;</code></td>
+<td>
+
+How long background agents and in-flight API requests get to finish
+on a shutdown, before they are aborted
+
+</td>
+</tr>
 </tbody>
 </table>
 
@@ -1020,7 +1058,7 @@ Base type: `string`
 <td><a href="#engineimagesconfig"><code>EngineImagesConfig</code></a></td>
 <td><pre><code class="language-json">{
   &quot;datafusion&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-datafusion:0.9.0&quot;,
-  &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8&quot;,
+  &quot;flink&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8&quot;,
   &quot;risingwave&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-risingwave:0.3.0&quot;,
   &quot;spark&quot;: &quot;ghcr.io&#x2F;kamu-data&#x2F;engine-spark:0.23.1-spark_3.5.0&quot;
 }</code></pre></td>
@@ -1138,7 +1176,7 @@ See: [kamu-node#277](https://github.com/kamu-data/kamu-node/issues/277)
 <tr>
 <td><code>flink</code></td>
 <td><code>string</code></td>
-<td><code class="language-json">&quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.2-flink_1.16.0-scala_2.12-java8&quot;</code></td>
+<td><code class="language-json">&quot;ghcr.io&#x2F;kamu-data&#x2F;engine-flink:0.18.3-flink_1.16.0-scala_2.12-java8&quot;</code></td>
 <td>UNSTABLE: Flink engine image</td>
 </tr>
 <tr>
@@ -1605,6 +1643,35 @@ Base type: `string`
 <td><code>repoUrl</code></td>
 <td><a href="#urlorpath"><code>UrlOrPath</code></a></td>
 <td><code class="language-json">null</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+## `RestartBackoffConfig`
+
+Delay before a retry: a function of the attempt number, from `minDelay`
+up to `maxDelay`
+
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr>
+<td><code>backoffType</code></td>
+<td><a href="#retrypolicyconfigbackofftype"><code>RetryPolicyConfigBackoffType</code></a></td>
+<td><code class="language-json">&quot;Exponential&quot;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>maxDelay</code></td>
+<td><a href="#durationstring"><code>DurationString</code></a></td>
+<td><code class="language-json">&quot;1m&quot;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>minDelay</code></td>
+<td><a href="#durationstring"><code>DurationString</code></a></td>
+<td><code class="language-json">&quot;1s&quot;</code></td>
 <td></td>
 </tr>
 </tbody>
