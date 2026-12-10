@@ -15,6 +15,37 @@ Recommendation: for ease of reading, use the following format:
 ### Fixed
 -->
 
+## [Unreleased]
+### Upstream [kamu `epic/task-iac-stage-2`](https://github.com/kamu-data/kamu-cli/tree/epic/task-iac-stage-2)
+IaC Task System Stage 2 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource
+lifecycle.
+- Deleted `VariableSet`, `SecretSet` and `Storage` resources are purged once their retention period
+  ends (7 days by default), including those deleted before the upgrade. Before, they were kept
+  forever
+- A deleted resource keeps its name instead of being renamed to `deleted-<id>`, also for deletions
+  completed before the upgrade
+- Resource manifests may carry `ownerReferences`; GraphQL `SearchResourcesInput` takes `owner`
+- Newly created resources show a `CreationProvenance` condition in GraphQL: who created the
+  resource, and through which API
+- Breaking: the GraphQL resource queries take `visibility: ResourceVisibility` (`ACTIVE` by default)
+  instead of `includeDeleting`. GraphQL `totalCount` of resources includes deleted resources
+- A resource manifest with an `id` and without a name updates that resource and keeps its name. A
+  manifest without either is refused as `InvalidHeaders` with the code `MISSING_NAME`, instead of
+  as a parse error
+- While a resource is being reconciled, its previous `ReconciliationError` is no longer shown; a new
+  failure shows it again
+- On Postgres, creating a resource whose name another apply took at the same time failed with
+  "current transaction is aborted". It is now applied as an update
+- `SecretSet`: an update or deletion by another writer while a spec was being prepared was
+  overwritten; the apply now fails as a concurrent modification
+- Prometheus metrics of housekeeping: `housekeeping_items_removed_total`, `housekeeping_backlog` and
+  `housekeeping_last_pass_timestamp_seconds`, by job
+### Added
+- Config: `resources.retention` sets how long deleted resources are kept, by `default` (7 days) and
+  per type in `types.<Type>`; the server refuses to start on a type it does not have
+- Config: `backgroundAgents.housekeeping.resourceRetention` (`enabled`, `batchSize`, `interval`,
+  `pauseBetweenBatches`) runs the purge as a background agent
+
 ## [0.97.0] - 2026-12-10
 ### Upstream [kamu `0.274.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.274.0)
 IaC Task System Stage 1 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource

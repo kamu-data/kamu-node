@@ -233,6 +233,7 @@ clap = { version = "4", default-features = false, features = [
 ] }
 futures = "0.3"
 indoc = "2"
+schemars = { version = "1", default-features = false }
 secrecy = "0.10"
 serde = { version = "1", features = [
     "derive",
