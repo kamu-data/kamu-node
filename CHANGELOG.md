@@ -15,7 +15,7 @@ Recommendation: for ease of reading, use the following format:
 ### Fixed
 -->
 
-## [Unreleased]
+## [0.97.0] - 2026-12-10
 ### Upstream [kamu `0.274.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.274.0)
 IaC Task System Stage 1 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource
 framework foundation and supervised background agents. Includes kamu `0.273.1`.
