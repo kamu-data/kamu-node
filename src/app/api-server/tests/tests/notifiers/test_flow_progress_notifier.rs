@@ -187,6 +187,7 @@ impl FlowProgressNotifierHarness {
                 name: dataset_name.clone(),
                 created_at: Utc::now(),
                 kind: odf::DatasetKind::Root,
+                resource_id: DatasetEntry::generate_resource_id(),
             })
             .await
             .unwrap();

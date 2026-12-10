@@ -109,6 +109,8 @@ pub async fn run(args: cli::Cli, config: config::ApiServerConfig) -> Result<(), 
     .await?
     .build();
 
+    check_resource_retention_config(&catalog)?;
+
     // Register metrics
     let metrics_registry = observability::metrics::register_all(&catalog);
 
@@ -221,6 +223,20 @@ pub fn init_observability() -> observability::init::Guard {
     observability::panic_handler::set_hook_trace_panics(false);
 
     guard
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+/// Fails on retention configured for a type the node does not have
+fn check_resource_retention_config(catalog: &dill::Catalog) -> Result<(), InternalError> {
+    let registered =
+        kamu_resources_services::ResourceDispatcherFactory::registered_type_names_in(catalog)
+            .int_err()?;
+    catalog
+        .get_one::<kamu_resources::ResourceRetentionConfig>()
+        .int_err()?
+        .check_types(&registered)
+        .int_err()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -434,6 +450,7 @@ pub async fn init_dependencies(
     b.add::<messaging_outbox::OutboxAgentMetrics>();
     b.add::<wakeup_listener::WakeupListenerMetrics>();
     b.add::<background_agent_host::BackgroundAgentHost>();
+    b.add::<background_agent_host::HousekeepingMetrics>();
     b.add::<background_agent_host::BackgroundAgentHostMetrics>();
 
     b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetLifecycleMessage>>();
@@ -456,10 +473,14 @@ pub async fn init_dependencies(
 
     // Background agents configuration
     b.add_value(config.background_agents.background_agent_host_config());
+    b.add_value(config.background_agents.housekeeping.into_system()?);
     b.add_value(config.background_agents.wakeup_listener_config());
     b.add_value(config.background_agents.outbox_agent_config());
     b.add_value(config.background_agents.flow_system_event_agent_config());
     b.add_value(config.background_agents.flow_agent_activation_config());
+
+    // Resources configuration
+    b.add_value(config.resources.retention.into_system()?);
 
     // Flow system configuration
     b.add_value(config.flow_system.into_system());

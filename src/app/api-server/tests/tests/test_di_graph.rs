@@ -107,6 +107,11 @@ async fn test_di_graph_validates_local(
         "some-session-id".to_string(),
     ));
 
+    // RequestOrigin is registered by the HTTP and FlightSQL auth middlewares
+    catalog_builder.add_value(kamu_accounts::RequestOrigin::Api(
+        kamu_accounts::ApiKind::GraphQl,
+    ));
+
     // TODO: We should ensure this test covers parameters requested by commands and
     // types needed for GQL/HTTP adapter that are currently being constructed
     // manually
@@ -155,6 +160,11 @@ async fn test_di_graph_validates_remote(
         "some-session-id".to_string(),
     ));
 
+    // RequestOrigin is registered by the HTTP and FlightSQL auth middlewares
+    catalog_builder.add_value(kamu_accounts::RequestOrigin::Api(
+        kamu_accounts::ApiKind::GraphQl,
+    ));
+
     // TODO: We should ensure this test covers parameters requested by commands
     // and types needed for GQL/HTTP adapter that are currently being
     // constructed manually
@@ -200,6 +210,11 @@ async fn update_di_graph() {
     // SessionId is assigned by FlightSQL auth middleware
     catalog_builder.add_value(kamu_adapter_flight_sql::SessionId(
         "some-session-id".to_string(),
+    ));
+
+    // RequestOrigin is registered by the HTTP and FlightSQL auth middlewares
+    catalog_builder.add_value(kamu_accounts::RequestOrigin::Api(
+        kamu_accounts::ApiKind::GraphQl,
     ));
 
     let puml = dill::utils::plantuml::render(&catalog_builder.build());
