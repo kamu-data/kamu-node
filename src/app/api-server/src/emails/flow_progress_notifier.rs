@@ -96,7 +96,7 @@ impl FlowProgressNotifier {
             // Owner account is needed for proper links as a minimum
             let owner_account = self
                 .account_service
-                .get_account_by_id(&dataset_entry.owner_id)
+                .get_account_by_id(&dataset_entry.handle.account.did)
                 .await
                 .unwrap();
 
@@ -224,9 +224,12 @@ impl FlowProgressNotifier {
         dataset_entry: &kamu_datasets::DatasetEntry,
     ) -> String {
         match self.tenancy_config.as_ref() {
-            kamu::domain::TenancyConfig::SingleTenant => format!("{}", dataset_entry.name),
+            kamu::domain::TenancyConfig::SingleTenant => format!("{}", dataset_entry.handle.name),
             kamu::domain::TenancyConfig::MultiTenant => {
-                format!("{}/{}", owner_account.account_name, dataset_entry.name)
+                format!(
+                    "{}/{}",
+                    owner_account.account_name, dataset_entry.handle.name
+                )
             }
         }
     }

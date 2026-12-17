@@ -87,7 +87,6 @@ checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
 dependencies = [
  "cfg-if",
  "const-random",
- "getrandom 0.3.4",
  "getrandom 0.4.4",
  "once_cell",
  "serde",
@@ -867,17 +866,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "among"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9baa5069f562ba4df9248705606b755edeaeca91984c6bd3c36bbcae4cf4e00d"
-dependencies = [
- "either",
- "futures-io",
- "serde",
-]
-
-[[package]]
 name = "android_system_properties"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -968,12 +956,6 @@ checksum = "84a22b5d51209f6de83d37a0b33d320acb8da88823e42a94c075140708f032a5"
 dependencies = [
  "rustversion",
 ]
-
-[[package]]
-name = "arcstr"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "03918c3dbd7701a85c6b9887732e2921175f26c350b4563841d0958c21d57e6d"
 
 [[package]]
 name = "argon2"
@@ -1833,7 +1815,7 @@ dependencies = [
 [[package]]
 name = "async-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "tokio",
@@ -2464,7 +2446,7 @@ dependencies = [
 [[package]]
 name = "background-agent-host"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -3002,15 +2984,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "castaway"
-version = "0.2.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dec551ab6e7578819132c713a93c022a05d60159dc86e7a7050223577484c55a"
-dependencies = [
- "rustversion",
-]
-
-[[package]]
 name = "cc"
 version = "1.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3060,29 +3033,13 @@ version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3bd197da3b3b7d796513ffcfa883c04458efd053f11fb4e37fba84a9e971240b"
 dependencies = [
- "among",
- "arcstr",
  "cheap-clone-derive",
  "cower",
- "ecow",
- "either",
  "emailaddr",
- "faststr",
- "generic-arraydeque",
- "hipstr",
  "hostaddr",
- "hybrid-arraydeque",
  "jiff 1.1.1",
  "pastey",
- "rust_decimal",
  "seq-macro",
- "smol-bytes 0.1.8",
- "smol-bytes 0.2.1",
- "smol_str 0.2.2",
- "smol_str 0.3.7",
- "time",
- "triomphe",
- "uuid",
 ]
 
 [[package]]
@@ -3272,24 +3229,10 @@ dependencies = [
 [[package]]
 name = "common-macros"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "compact_str"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9dfdd1c2274d9aa354115b09dc9a901d6c5576818cdf70d14cae2bdb47df00ab"
-dependencies = [
- "castaway",
- "cfg-if",
- "itoa",
- "rustversion",
- "ryu",
- "static_assertions",
 ]
 
 [[package]]
@@ -3326,7 +3269,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dec64a10a1f3012c9950a1759c99e09444a61087441a9b1ced0039c21365f859"
 dependencies = [
  "cfg-if",
- "cpufeatures 0.2.17",
+ "cpufeatures 0.3.2",
  "proptest",
  "serde_core",
 ]
@@ -3401,7 +3344,7 @@ dependencies = [
 [[package]]
 name = "container-runtime"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "cfg-if",
@@ -3470,20 +3413,13 @@ version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4fc0c72149e924a8bc983a767c1246ffec8a25d12b46f5e4ae2b2e842c4e12f3"
 dependencies = [
- "arcstr",
- "arrayvec",
- "borsh",
  "bytemuck",
- "bytes",
- "compact_str",
- "ecow",
  "heapless 0.9.4",
  "proptest",
  "rkyv",
  "rustversion",
- "schemars 1.2.3",
  "serde_core",
- "smol-bytes 0.2.1",
+ "smol-bytes",
  "zerocopy",
 ]
 
@@ -3665,7 +3601,7 @@ dependencies = [
 [[package]]
 name = "crypto-eip712-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "alloy-core",
  "alloy-signer",
@@ -3693,7 +3629,7 @@ dependencies = [
 [[package]]
 name = "crypto-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -3997,13 +3933,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c54e03a951783e8b327515db3f2a2fd0e3bed362a96b066f341ce66ed49b4ead"
 dependencies = [
  "data-encoding",
- "syn 1.0.109",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "database-common"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -4029,7 +3965,7 @@ dependencies = [
 [[package]]
 name = "database-common-macros"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -5049,12 +4985,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ecow"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2dca6141d10838e13f9b166c190254a3f9b5d8379521f9b7510810061cef17a4"
-
-[[package]]
 name = "ed25519"
 version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5184,7 +5114,7 @@ dependencies = [
 [[package]]
 name = "email-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "schemars 1.2.3",
  "serde",
@@ -5279,7 +5209,7 @@ dependencies = [
 [[package]]
 name = "enum-variants"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 
 [[package]]
 name = "env_filter"
@@ -5316,7 +5246,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5342,7 +5272,7 @@ dependencies = [
 [[package]]
 name = "event-sourcing"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -5357,7 +5287,7 @@ dependencies = [
 [[package]]
 name = "event-sourcing-macros"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "quote",
  "syn 3.0.10",
@@ -5420,18 +5350,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "faststr"
-version = "0.2.34"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1ca7d44d22004409a61c393afb3369c8f7bb74abcae49fe249ee01dcc3002113"
-dependencies = [
- "bytes",
- "rkyv",
- "serde",
- "simdutf8",
-]
-
-[[package]]
 name = "ff"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5460,7 +5378,7 @@ checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 [[package]]
 name = "file-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "fs_extra",
  "serde",
@@ -5610,7 +5528,7 @@ dependencies = [
 [[package]]
 name = "format-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 
 [[package]]
 name = "fraction"
@@ -5765,18 +5683,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "42012b0f064e01aa58b545fe3727f90f7dd4020f4a3ea735b50344965f5a57e9"
 
 [[package]]
-name = "generator"
-version = "0.8.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "66831419d9074e766421508dff218bf79d99616bc5e56e34599d3b433714a4a4"
-dependencies = [
- "libc",
- "log",
- "windows-core 0.100.0",
- "windows-sys 0.61.2",
-]
-
-[[package]]
 name = "generic-array"
 version = "0.12.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5803,26 +5709,6 @@ dependencies = [
  "typenum",
  "version_check",
  "zeroize",
-]
-
-[[package]]
-name = "generic-array"
-version = "1.4.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "337d46834ee672ab3e48caca2cb0c78cc174fb12b3a68d0d88f99a0519a5e36e"
-dependencies = [
- "rustversion",
- "typenum",
-]
-
-[[package]]
-name = "generic-arraydeque"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f91bd39331dc15d4bb8a5a5be318683bfe95f1395630b07fe4750c5eac52a80"
-dependencies = [
- "generic-array 1.4.5",
- "rustversion",
 ]
 
 [[package]]
@@ -5925,7 +5811,7 @@ dependencies = [
 [[package]]
 name = "graphql-http"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-graphql",
  "axum",
@@ -6338,16 +6224,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hipstr"
-version = "0.8.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d42596e872057e41dbe529dd9c2ecc77f1cea5a91435b057c45530012f28938"
-dependencies = [
- "loom",
- "serde",
-]
-
-[[package]]
 name = "hkdf"
 version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6380,7 +6256,6 @@ version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "69488c8fc9d622f841dd4b1f17ff68353087bccdcfd47b8f2e8b3351007e8bd3"
 dependencies = [
- "bytes",
  "derive_more",
  "either",
  "idna",
@@ -6389,10 +6264,8 @@ dependencies = [
  "percent-encoding",
  "serde",
  "simdutf8",
- "smol_str 0.3.7",
  "thiserror 2.0.21",
  "tinyvec",
- "triomphe",
 ]
 
 [[package]]
@@ -6437,7 +6310,7 @@ dependencies = [
 [[package]]
 name = "http-common"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "axum",
  "http",
@@ -6492,16 +6365,6 @@ dependencies = [
  "subtle",
  "typenum",
  "zeroize",
-]
-
-[[package]]
-name = "hybrid-arraydeque"
-version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa0155a1101853c4f84473b6bc9052d73ac7da7fe5951c5e24fd74c22260798a"
-dependencies = [
- "hybrid-array",
- "rustversion",
 ]
 
 [[package]]
@@ -6593,7 +6456,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.62.2",
+ "windows-core",
 ]
 
 [[package]]
@@ -6790,7 +6653,7 @@ dependencies = [
 [[package]]
 name = "init-on-startup"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "bon",
@@ -6823,7 +6686,7 @@ dependencies = [
 [[package]]
 name = "internal-error"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -6859,7 +6722,6 @@ dependencies = [
  "bitflags",
  "ipnet",
  "pastey",
- "serde",
 ]
 
 [[package]]
@@ -6902,7 +6764,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
 dependencies = [
  "hermit-abi",
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7413,7 +7275,7 @@ dependencies = [
 [[package]]
 name = "kamu"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "alloy",
  "alloy-provider",
@@ -7449,6 +7311,8 @@ dependencies = [
  "init-on-startup",
  "internal-error",
  "kamu-accounts",
+ "kamu-accounts-inmem",
+ "kamu-accounts-services",
  "kamu-auth-rebac",
  "kamu-auth-rebac-services",
  "kamu-core",
@@ -7488,7 +7352,7 @@ dependencies = [
 [[package]]
 name = "kamu-accounts"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "base32",
@@ -7527,7 +7391,7 @@ dependencies = [
 [[package]]
 name = "kamu-accounts-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7546,7 +7410,7 @@ dependencies = [
 [[package]]
 name = "kamu-accounts-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -7569,7 +7433,7 @@ dependencies = [
 [[package]]
 name = "kamu-accounts-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7605,7 +7469,7 @@ dependencies = [
 [[package]]
 name = "kamu-accounts-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -7628,7 +7492,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-auth-oso-rebac"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "database-common",
@@ -7652,7 +7516,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-auth-web3"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -7675,7 +7539,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-flight-sql"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "arrow-flight",
  "async-trait",
@@ -7704,7 +7568,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-flow-dataset"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7728,7 +7592,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-flow-webhook"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -7753,7 +7617,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-graphql"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-graphql",
  "async-trait",
@@ -7812,7 +7676,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-http"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "aws-sdk-s3",
@@ -7873,7 +7737,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-oauth"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -7891,7 +7755,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-odata"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "axum",
@@ -7918,7 +7782,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-task-dataset"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "common-macros",
@@ -7940,7 +7804,7 @@ dependencies = [
 [[package]]
 name = "kamu-adapter-task-webhook"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -8095,7 +7959,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-rebac"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "indoc 2.0.8",
@@ -8114,7 +7978,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-rebac-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -8125,7 +7989,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-rebac-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "database-common",
@@ -8138,7 +8002,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-rebac-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -8157,7 +8021,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-rebac-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "database-common",
@@ -8171,7 +8035,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-web3"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "alloy-primitives",
  "async-trait",
@@ -8187,7 +8051,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-web3-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8199,7 +8063,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-web3-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8213,7 +8077,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-web3-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8229,7 +8093,7 @@ dependencies = [
 [[package]]
 name = "kamu-auth-web3-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8243,7 +8107,7 @@ dependencies = [
 [[package]]
 name = "kamu-cli-e2e-common"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-graphql",
  "async-trait",
@@ -8278,7 +8142,7 @@ dependencies = [
 [[package]]
 name = "kamu-cli-e2e-common-macros"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "quote",
  "syn 3.0.10",
@@ -8287,7 +8151,7 @@ dependencies = [
 [[package]]
 name = "kamu-cli-e2e-repo-tests"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-graphql",
  "base64 0.23.1",
@@ -8324,7 +8188,7 @@ dependencies = [
 [[package]]
 name = "kamu-cli-puppet"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "assert_cmd",
  "async-trait",
@@ -8345,7 +8209,7 @@ dependencies = [
 [[package]]
 name = "kamu-configuration"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8365,7 +8229,7 @@ dependencies = [
 [[package]]
 name = "kamu-configuration-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -8379,7 +8243,7 @@ dependencies = [
 [[package]]
 name = "kamu-configuration-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8397,7 +8261,7 @@ dependencies = [
 [[package]]
 name = "kamu-configuration-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -8426,7 +8290,7 @@ dependencies = [
 [[package]]
 name = "kamu-configuration-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8443,7 +8307,7 @@ dependencies = [
 [[package]]
 name = "kamu-core"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -8476,7 +8340,7 @@ dependencies = [
 [[package]]
 name = "kamu-datafusion-udf"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "datafusion",
  "kamu-core",
@@ -8487,7 +8351,7 @@ dependencies = [
 [[package]]
 name = "kamu-datasets"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8525,7 +8389,7 @@ dependencies = [
 [[package]]
 name = "kamu-datasets-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "cheap-clone",
@@ -8533,6 +8397,7 @@ dependencies = [
  "dill",
  "futures",
  "internal-error",
+ "kamu-accounts",
  "kamu-datasets",
  "opendatafabric",
  "tokio",
@@ -8543,7 +8408,7 @@ dependencies = [
 [[package]]
 name = "kamu-datasets-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8564,7 +8429,7 @@ dependencies = [
 [[package]]
 name = "kamu-datasets-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8609,7 +8474,7 @@ dependencies = [
 [[package]]
 name = "kamu-datasets-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8632,7 +8497,7 @@ dependencies = [
 [[package]]
 name = "kamu-flow-system"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "background-agent-host",
@@ -8662,7 +8527,7 @@ dependencies = [
 [[package]]
 name = "kamu-flow-system-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8685,7 +8550,7 @@ dependencies = [
 [[package]]
 name = "kamu-flow-system-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8709,7 +8574,7 @@ dependencies = [
 [[package]]
 name = "kamu-flow-system-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8743,7 +8608,7 @@ dependencies = [
 [[package]]
 name = "kamu-flow-system-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8768,7 +8633,7 @@ dependencies = [
 [[package]]
 name = "kamu-ingest-datafusion"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -8796,7 +8661,7 @@ dependencies = [
 [[package]]
 name = "kamu-messaging-outbox-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "database-common",
@@ -8812,7 +8677,7 @@ dependencies = [
 [[package]]
 name = "kamu-messaging-outbox-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -8833,7 +8698,7 @@ dependencies = [
 [[package]]
 name = "kamu-messaging-outbox-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -9003,7 +8868,7 @@ dependencies = [
 [[package]]
 name = "kamu-resources"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "background-agent-host",
@@ -9032,7 +8897,7 @@ dependencies = [
 [[package]]
 name = "kamu-resources-facade"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9058,7 +8923,7 @@ dependencies = [
 [[package]]
 name = "kamu-resources-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9076,7 +8941,7 @@ dependencies = [
 [[package]]
 name = "kamu-resources-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -9097,7 +8962,7 @@ dependencies = [
 [[package]]
 name = "kamu-resources-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -9132,7 +8997,7 @@ dependencies = [
 [[package]]
 name = "kamu-resources-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -9153,7 +9018,7 @@ dependencies = [
 [[package]]
 name = "kamu-search"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9170,7 +9035,7 @@ dependencies = [
 [[package]]
 name = "kamu-search-cache-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "cheap-clone",
@@ -9183,7 +9048,7 @@ dependencies = [
 [[package]]
 name = "kamu-search-cache-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9199,7 +9064,7 @@ dependencies = [
 [[package]]
 name = "kamu-search-cache-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9215,7 +9080,7 @@ dependencies = [
 [[package]]
 name = "kamu-search-elasticsearch"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "common-macros",
@@ -9240,7 +9105,7 @@ dependencies = [
 [[package]]
 name = "kamu-search-openai"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-openai",
  "async-trait",
@@ -9255,7 +9120,7 @@ dependencies = [
 [[package]]
 name = "kamu-search-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9276,7 +9141,7 @@ dependencies = [
 [[package]]
 name = "kamu-signing"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "bon",
@@ -9292,7 +9157,7 @@ dependencies = [
 [[package]]
 name = "kamu-signing-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "crypto-eip712-utils",
@@ -9309,7 +9174,7 @@ dependencies = [
 [[package]]
 name = "kamu-storage"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9325,7 +9190,7 @@ dependencies = [
 [[package]]
 name = "kamu-storage-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9348,7 +9213,7 @@ dependencies = [
 [[package]]
 name = "kamu-task-system"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "background-agent-host",
@@ -9372,7 +9237,7 @@ dependencies = [
 [[package]]
 name = "kamu-task-system-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "database-common",
@@ -9387,7 +9252,7 @@ dependencies = [
 [[package]]
 name = "kamu-task-system-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -9405,7 +9270,7 @@ dependencies = [
 [[package]]
 name = "kamu-task-system-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -9433,7 +9298,7 @@ dependencies = [
 [[package]]
 name = "kamu-task-system-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -9452,7 +9317,7 @@ dependencies = [
 [[package]]
 name = "kamu-wakeup-listener-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "dill",
  "tokio",
@@ -9462,7 +9327,7 @@ dependencies = [
 [[package]]
 name = "kamu-wakeup-listener-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -9476,7 +9341,7 @@ dependencies = [
 [[package]]
 name = "kamu-wakeup-listener-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "dill",
  "sqlx",
@@ -9488,7 +9353,7 @@ dependencies = [
 [[package]]
 name = "kamu-webhooks"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "bytes",
@@ -9514,7 +9379,7 @@ dependencies = [
 [[package]]
 name = "kamu-webhooks-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -9530,7 +9395,7 @@ dependencies = [
 [[package]]
 name = "kamu-webhooks-postgres"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -9551,7 +9416,7 @@ dependencies = [
 [[package]]
 name = "kamu-webhooks-services"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -9584,7 +9449,7 @@ dependencies = [
 [[package]]
 name = "kamu-webhooks-sqlite"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -9966,19 +9831,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "loom"
-version = "0.7.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1611ddbf89dc6ae42cfbd51fc207836140130257646eab8d6d2fb16577db2d2"
-dependencies = [
- "cfg-if",
- "generator",
- "scoped-tls",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
 name = "lru"
 version = "0.16.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10114,7 +9966,7 @@ dependencies = [
 [[package]]
 name = "messaging-outbox"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "background-agent-host",
@@ -10270,10 +10122,11 @@ dependencies = [
 [[package]]
 name = "multiformats"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "base64 0.23.1",
  "bs58 0.5.1",
+ "cheap-clone",
  "digest 0.11.3",
  "ed25519-dalek",
  "hex",
@@ -10639,7 +10492,7 @@ dependencies = [
 [[package]]
 name = "observability"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "axum",
@@ -10722,7 +10575,7 @@ checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
 [[package]]
 name = "opendatafabric"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "opendatafabric-data-utils",
  "opendatafabric-dataset",
@@ -10738,7 +10591,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-data-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "arrow",
  "arrow-digest",
@@ -10763,7 +10616,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-dataset"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "bytes",
@@ -10789,7 +10642,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-dataset-impl"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -10824,7 +10677,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-metadata"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "arrow",
  "base64 0.23.1",
@@ -10863,7 +10716,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-storage"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -10884,7 +10737,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-storage-http"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -10904,7 +10757,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-storage-inmem"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -10920,7 +10773,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-storage-lfs"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -10939,7 +10792,7 @@ dependencies = [
 [[package]]
 name = "opendatafabric-storage-s3"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "async-utils",
@@ -12104,7 +11957,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -12252,7 +12105,7 @@ dependencies = [
 [[package]]
 name = "random-strings"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "rand 0.10.5",
 ]
@@ -12498,7 +12351,7 @@ checksum = "1e061d1b48cb8d38042de4ae0a7a6401009d6143dc80d2e2d6f31f0bdd6470c7"
 [[package]]
 name = "retry-backoff"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "rand 0.10.5",
  "serde",
@@ -12567,16 +12420,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9776093b7ca170454ab1406954f7b7d97a57c51dc6c0642957fb2ef25c2d399"
 dependencies = [
  "bytecheck",
- "bytes",
  "hashbrown 0.17.2",
- "indexmap 2.14.2",
  "munge",
  "ptr_meta",
  "rancor",
  "rend",
  "rkyv_derive",
  "tinyvec",
- "uuid",
 ]
 
 [[package]]
@@ -12761,23 +12611,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rust_decimal"
-version = "1.43.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7653272e75dcac41dc199fbea6f5797633994fafd339943c06c9af16bf29cd3a"
-dependencies = [
- "arrayvec",
- "borsh",
- "bytes",
- "num-traits",
- "rand 0.8.8",
- "rand 0.9.5",
- "serde",
- "serde_json",
- "wasm-bindgen",
-]
-
-[[package]]
 name = "rustc-hash"
 version = "2.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12817,7 +12650,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -12896,7 +12729,7 @@ checksum = "700de91d5fd6091442d00fdd9ee790af6d4f0f480562b0f5a1e8f59e90aafe73"
 [[package]]
 name = "s3-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-utils",
  "aws-config",
@@ -12968,12 +12801,6 @@ dependencies = [
  "serde_derive_internals",
  "syn 3.0.10",
 ]
-
-[[package]]
-name = "scoped-tls"
-version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1cf6437eb19a8f4a6cc0f7dca544973b0b78843adbfeb3683d1a94a0024a294"
 
 [[package]]
 name = "scopeguard"
@@ -13298,7 +13125,7 @@ dependencies = [
 [[package]]
 name = "server-console"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-graphql",
  "axum",
@@ -13588,42 +13415,12 @@ dependencies = [
 
 [[package]]
 name = "smol-bytes"
-version = "0.1.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50761797f6031155fd5b4b3f8e0fff47865c5113ff1f65668a280a48e295e1d4"
-dependencies = [
- "bytes",
- "pastey",
- "serde_core",
-]
-
-[[package]]
-name = "smol-bytes"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8b04f11779fe93452de960dc38e82f194815d371fcde596a6e0dd32df83cbb65"
 dependencies = [
  "bytes",
  "pastey",
- "serde_core",
-]
-
-[[package]]
-name = "smol_str"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd538fb6910ac1099850255cf94a94df6551fbdd602454387d0adb2d1ca6dead"
-dependencies = [
- "serde",
-]
-
-[[package]]
-name = "smol_str"
-version = "0.3.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eeb7109d23f319619d4cc0de5464613c8b7b1a09db2774a58101459cf6be2f10"
-dependencies = [
- "borsh",
  "serde_core",
 ]
 
@@ -14334,10 +14131,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -14415,7 +14212,7 @@ dependencies = [
 [[package]]
 name = "test-utils"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "axum",
  "container-runtime",
@@ -14520,7 +14317,7 @@ dependencies = [
 [[package]]
 name = "time-source"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "chrono",
@@ -14934,16 +14731,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "triomphe"
-version = "0.1.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d15f4f5898bcfc5d8a8e45ed30b2f108d710c1a2e5489dbf80e078f707181bc"
-dependencies = [
- "serde",
- "stable_deref_trait",
-]
-
-[[package]]
 name = "try-lock"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -15336,7 +15123,7 @@ dependencies = [
 [[package]]
 name = "wakeup-listener"
 version = "0.274.0"
-source = "git+https://github.com/kamu-data/kamu-cli?branch=master#ccc9d2eaeacc3f0231a487685c13b936b3f8d93c"
+source = "git+https://github.com/kamu-data/kamu-cli?branch=master#fce20d41298d447d643ebb7afba4694bb1604d1b"
 dependencies = [
  "async-trait",
  "dill",
@@ -15542,7 +15329,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -15557,24 +15344,11 @@ version = "0.62.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
 dependencies = [
- "windows-implement 0.60.2",
- "windows-interface 0.59.3",
+ "windows-implement",
+ "windows-interface",
  "windows-link 0.2.1",
  "windows-result 0.4.1",
  "windows-strings 0.5.1",
-]
-
-[[package]]
-name = "windows-core"
-version = "0.100.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "803590c6856f51d15fa2e9fabe4f4703122c8737f72ef2741b4ac09d4c2192f5"
-dependencies = [
- "windows-implement 0.100.0",
- "windows-interface 0.100.0",
- "windows-link 0.100.0",
- "windows-result 0.100.0",
- "windows-strings 0.100.0",
 ]
 
 [[package]]
@@ -15582,17 +15356,6 @@ name = "windows-implement"
 version = "0.60.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "windows-implement"
-version = "0.100.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1bc1bc82e5a1b1a4d7255861b07881a0407b552f50a4d8543c0c7276fa96f6e8"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -15611,27 +15374,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "windows-interface"
-version = "0.100.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b3f7005c3b757b9b82c2f40c0e71094ff1080adddaf3e8b6ce99b545d3c48796"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "windows-link"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
-
-[[package]]
-name = "windows-link"
-version = "0.100.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b39de7c7fe78858b0144c50c3fc000bab3be17d5e9b85b1053871693c7f7415"
 
 [[package]]
 name = "windows-link"
@@ -15661,15 +15407,6 @@ dependencies = [
 
 [[package]]
 name = "windows-result"
-version = "0.100.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44873a1ef61c85d5e2991db91fe656cfcf0731097e00dff1ac860f1cb3b752a0"
-dependencies = [
- "windows-link 0.100.0",
-]
-
-[[package]]
-name = "windows-result"
 version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a02baed928b12dbc90e3a37d1504af179d275e13427510f6bcded0607c9251a7"
@@ -15684,15 +15421,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
 dependencies = [
  "windows-link 0.2.1",
-]
-
-[[package]]
-name = "windows-strings"
-version = "0.100.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a70b590c684f1d2854f74999896f7c0558f1bdde62f599088599e20ea1d2f60"
-dependencies = [
- "windows-link 0.100.0",
 ]
 
 [[package]]

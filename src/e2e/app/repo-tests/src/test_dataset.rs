@@ -9,7 +9,7 @@
 
 use std::assert_matches;
 
-use kamu_adapter_http::general::DatasetInfoResponse;
+use kamu_adapter_http::general::{AccountResponse, DatasetInfoResponse, DatasetOwnerInfo};
 use kamu_cli_e2e_common::{
     CreateDatasetResponse,
     DatasetByIdError,
@@ -46,6 +46,16 @@ pub async fn test_datasets_by_id(mut kamu_api_server_client: KamuApiServerClient
         .create_player_scores_dataset()
         .await;
 
+    let expected_owner = {
+        let AccountResponse { id, account_name } =
+            kamu_api_server_client.account().me().await.unwrap();
+
+        DatasetOwnerInfo {
+            account_name,
+            account_id: id,
+        }
+    };
+
     assert_matches!(
         kamu_api_server_client.dataset().by_id(&dataset_id).await,
         Ok(DatasetInfoResponse {
@@ -54,7 +64,7 @@ pub async fn test_datasets_by_id(mut kamu_api_server_client: KamuApiServerClient
             dataset_name
         })
             if id == dataset_id
-                && owner.is_some()
+                && owner == expected_owner
                 && dataset_name == odf::DatasetName::new_unchecked("player-scores")
     );
 }

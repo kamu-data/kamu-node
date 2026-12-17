@@ -16,13 +16,12 @@ use dill::*;
 use email_gateway::FakeEmailSender;
 use kamu::domain::{DidGeneratorDefault, ServerUrlConfig, TenancyConfig};
 use kamu_accounts::{
-    DEFAULT_ACCOUNT_NAME,
+    DEFAULT_ACCOUNT_HANDLE,
     DUMMY_EMAIL_ADDRESS,
     DidSecretEncryptionConfig,
     JwtAuthenticationConfig,
     PredefinedAccountsConfig,
     Principal,
-    TEST_ACCOUNT_ID,
 };
 use kamu_accounts_inmem::{
     InMemoryAccessTokenRepository,
@@ -180,14 +179,15 @@ impl FlowProgressNotifierHarness {
             .unwrap();
 
         dataset_entry_repo
-            .save_dataset_entry(&DatasetEntry {
-                id: dataset_id.clone(),
-                owner_id: TEST_ACCOUNT_ID.clone(),
-                owner_name: DEFAULT_ACCOUNT_NAME.clone(),
-                name: dataset_name.clone(),
-                created_at: Utc::now(),
-                kind: odf::DatasetKind::Root,
-            })
+            .save_dataset_entry(&DatasetEntry::new(
+                odf::DatasetHandle::new(
+                    DEFAULT_ACCOUNT_HANDLE.clone(),
+                    dataset_id.clone(),
+                    dataset_name.clone(),
+                    odf::DatasetKind::Root,
+                ),
+                Utc::now(),
+            ))
             .await
             .unwrap();
     }
