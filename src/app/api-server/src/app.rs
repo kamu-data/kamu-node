@@ -23,7 +23,12 @@ use tracing::{error, info, warn};
 use url::Url;
 
 use crate::commands::{Command, CommandDesc};
-use crate::ui_configuration::{UIConfiguration, UIFeatureFlags};
+use crate::ui_configuration::{
+    UIConfiguration,
+    UIFeatureFlags,
+    UIVersionedFilesConfiguration,
+    UIWebhooksConfiguration,
+};
 use crate::{
     AccessTokenLifecycleNotifier,
     AccountLifecycleNotifier,
@@ -121,10 +126,7 @@ pub async fn run(args: cli::Cli, config: config::ApiServerConfig) -> Result<(), 
     };
 
     let catalog = CatalogBuilder::new_chained(&catalog)
-        .add_value(KamuBackgroundCatalog::new(
-            catalog.clone(),
-            server_account_subject.clone(),
-        ))
+        .add_value(KamuBackgroundCatalog::new(catalog.clone()))
         .build();
 
     let command_builder: Box<dyn TypedBuilder<dyn Command>> = match args.command {
@@ -139,7 +141,6 @@ pub async fn run(args: cli::Cli, config: config::ApiServerConfig) -> Result<(), 
         }
         cli::Command::Run(c) => Box::new(
             commands::RunCommand::builder(
-                server_account_subject.clone(),
                 c.address,
                 c.http_port,
                 c.flightsql_port,
@@ -163,10 +164,9 @@ pub async fn run(args: cli::Cli, config: config::ApiServerConfig) -> Result<(), 
         .unwrap_or_default();
 
     let catalog = if command_desc.needs_admin_auth {
-        catalog
-            .builder_chained()
-            .add_value(server_account_subject)
-            .build()
+        let mut b = catalog.builder_chained();
+        server_account_subject.register(&mut b);
+        b.build()
     } else {
         catalog
     };
@@ -334,6 +334,9 @@ pub async fn init_dependencies(
     b.add_value(config.protocol.ipfs.into_gateway_config());
     b.add_value(kamu::utils::ipfs_wrapper::IpfsClient::default());
 
+    // Smart transfer protocol
+    b.add_value(config.protocol.smart_transfer_protocol.to_server_config()?);
+
     // GraphQL
     b.add_value(config.extra.graphql);
     b.add_value(kamu_adapter_graphql::GqlFeatureFlags::new());
@@ -365,6 +368,8 @@ pub async fn init_dependencies(
     b.add::<kamu::ObjectStoreRegistryImpl>();
     b.add::<kamu::RemoteAliasesRegistryImpl>();
     b.add::<kamu::RemoteAliasResolverImpl>();
+    b.add::<kamu::RemoteDatasetUrlResolverImpl>();
+    b.add::<kamu::DatasetPullSourceResolverImpl>();
 
     kamu_adapter_flow_dataset::register_dependencies(&mut b, Default::default());
     kamu_adapter_flow_webhook::register_dependencies(&mut b);
@@ -391,18 +396,21 @@ pub async fn init_dependencies(
 
     b.add::<kamu::DataFormatRegistryImpl>();
 
+    b.add::<kamu::PollingIngestPlannerImpl>();
+    b.add::<kamu::IngestEnvVarsResolver>();
     b.add::<kamu::PollingIngestServiceImpl>();
     b.add::<kamu::PushIngestPlannerImpl>();
     b.add::<kamu::PushIngestExecutorImpl>();
-    b.add::<kamu::TransformRequestPlannerImpl>();
-    b.add::<kamu::TransformElaborationServiceImpl>();
+    b.add::<kamu::TransformPlannerImpl>();
     b.add::<kamu::TransformExecutorImpl>();
     b.add::<kamu::SyncServiceImpl>();
+    b.add::<kamu::IpfsServiceImpl>();
     b.add::<kamu::SyncRequestBuilder>();
     b.add::<kamu::CompactionPlannerImpl>();
     b.add::<kamu::CompactionExecutorImpl>();
     b.add::<kamu::VerificationServiceImpl>();
     b.add::<kamu::PullRequestPlannerImpl>();
+    b.add::<kamu::DatasetUpdateKindResolverImpl>();
     b.add::<kamu::PushRequestPlannerImpl>();
     b.add::<kamu::SetWatermarkPlannerImpl>();
     b.add::<kamu::SetWatermarkExecutorImpl>();
@@ -414,13 +422,18 @@ pub async fn init_dependencies(
     b.add::<kamu::ResetExecutorImpl>();
     b.add::<kamu::RemoteStatusServiceImpl>();
 
-    b.add::<kamu::CompactDatasetUseCaseImpl>();
+    b.add::<kamu::CompactionJobImpl>();
+    b.add::<kamu::ResetJobImpl>();
+    b.add::<kamu::VerifyJobImpl>();
+    b.add::<kamu::PollingIngestJobImpl>();
+    b.add::<kamu::TransformJobImpl>();
+    b.add::<kamu::SyncFromJobImpl>();
+    b.add::<kamu::SyncToJobImpl>();
+
     b.add::<kamu::PushIngestDataUseCaseImpl>();
     b.add::<kamu::PullDatasetUseCaseImpl>();
     b.add::<kamu::PushDatasetUseCaseImpl>();
-    b.add::<kamu::ResetDatasetUseCaseImpl>();
     b.add::<kamu::SetWatermarkUseCaseImpl>();
-    b.add::<kamu::VerifyDatasetUseCaseImpl>();
     b.add::<kamu::GetDatasetSchemaUseCaseImpl>();
     b.add::<kamu::QueryDatasetDataUseCaseImpl>();
 
@@ -433,76 +446,29 @@ pub async fn init_dependencies(
     b.add::<messaging_outbox::OutboxAgentImpl>();
     b.add::<messaging_outbox::OutboxAgentMetrics>();
     b.add::<wakeup_listener::WakeupListenerMetrics>();
+    b.add::<background_agent_host::BackgroundAgentHost>();
+    b.add::<background_agent_host::BackgroundAgentHostMetrics>();
 
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetLifecycleMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_DATASET_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetReferenceMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_DATASET_REFERENCE_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetDependenciesMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_DATASET_DEPENDENCY_GRAPH_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_task_system::TaskProgressMessage>(
-        &mut b,
-        kamu_task_system::MESSAGE_PRODUCER_KAMU_TASK_AGENT,
-    );
-    messaging_outbox::register_message_dispatcher::<
-        kamu_flow_system::FlowConfigurationUpdatedMessage,
-    >(
-        &mut b,
-        kamu_flow_system::MESSAGE_PRODUCER_KAMU_FLOW_CONFIGURATION_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_flow_system::FlowTriggerUpdatedMessage>(
-        &mut b,
-        kamu_flow_system::MESSAGE_PRODUCER_KAMU_FLOW_TRIGGER_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_flow_system::FlowProcessLifecycleMessage>(
-        &mut b,
-        kamu_flow_system::MESSAGE_PRODUCER_KAMU_FLOW_PROCESS_STATE_PROJECTOR,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_accounts::AccessTokenLifecycleMessage>(
-        &mut b,
-        kamu_accounts::MESSAGE_PRODUCER_KAMU_ACCESS_TOKEN_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_accounts::AccountLifecycleMessage>(
-        &mut b,
-        kamu_accounts::MESSAGE_PRODUCER_KAMU_ACCOUNTS_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_datasets::DatasetExternallyChangedMessage>(
-        &mut b,
-        kamu_datasets::MESSAGE_PRODUCER_KAMU_HTTP_ADAPTER,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_auth_rebac::RebacDatasetPropertiesMessage>(
-        &mut b,
-        kamu_auth_rebac::MESSAGE_PRODUCER_KAMU_REBAC_DATASET_PROPERTIES_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<kamu_auth_rebac::RebacDatasetRelationsMessage>(
-        &mut b,
-        kamu_auth_rebac::MESSAGE_PRODUCER_KAMU_REBAC_DATASET_RELATIONS_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<
-        kamu_webhooks::WebhookSubscriptionLifecycleMessage,
-    >(
-        &mut b,
-        kamu_webhooks::MESSAGE_PRODUCER_KAMU_WEBHOOK_SUBSCRIPTION_SERVICE,
-    );
-    messaging_outbox::register_message_dispatcher::<
-        kamu_webhooks::WebhookSubscriptionEventChangesMessage,
-    >(
-        &mut b,
-        kamu_webhooks::MESSAGE_PRODUCER_KAMU_WEBHOOK_SUBSCRIPTION_EVENT_CHANGES_SERVICE,
-    );
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetReferenceMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetDependenciesMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetKeyBlocksMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_task_system::TaskProgressMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_flow_system::FlowConfigurationUpdatedMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_flow_system::FlowTriggerUpdatedMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_flow_system::FlowProcessLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_accounts::AccessTokenLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_accounts::AccountLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_datasets::DatasetExternallyChangedMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_auth_rebac::RebacDatasetPropertiesMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_auth_rebac::RebacDatasetRelationsMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_webhooks::WebhookSubscriptionLifecycleMessage>>();
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_webhooks::WebhookSubscriptionEventChangesMessage>>();
 
-    messaging_outbox::register_message_dispatcher::<kamu_resources::ResourceLifecycleMessage>(
-        &mut b,
-        kamu_resources::MESSAGE_PRODUCER_KAMU_RESOURCE_SERVICE,
-    );
+    b.add::<messaging_outbox::MessageDispatcherT<kamu_resources::ResourceLifecycleMessage>>();
 
     // Background agents configuration
+    b.add_value(config.background_agents.background_agent_host_config());
     b.add_value(config.background_agents.wakeup_listener_config());
     b.add_value(config.background_agents.outbox_agent_config());
     b.add_value(config.background_agents.flow_system_event_agent_config());
@@ -513,6 +479,7 @@ pub async fn init_dependencies(
 
     // Webhooks configuration
     let webhooks_config = config.webhooks;
+    let webhooks_loopback_targets_only = false;
     {
         let max_consecutive_failures = webhooks_config.max_consecutive_failures;
         assert!(
@@ -550,7 +517,7 @@ pub async fn init_dependencies(
             max_consecutive_failures,
             Duration::seconds(i64::from(delivery_timeout_secs)),
             webhooks_config.secret_encryption_key,
-            false,
+            webhooks_loopback_targets_only,
         ));
     }
 
@@ -671,6 +638,14 @@ pub async fn init_dependencies(
     b.add_value(kamu::domain::FileUploadLimitConfig::new_in_mb(
         config.upload_repo.max_file_size_mb,
     ));
+
+    // Versioned files configuration
+    let versioned_files_max_in_band_content_size_in_bytes =
+        config.versioned_files.max_in_band_content_size_in_bytes;
+    b.add_value(config.versioned_files);
+
+    // Serves download URLs for storages that cannot issue external ones (local FS)
+    b.add::<kamu_adapter_http::platform::FileDownloadServiceJwt>();
 
     match config.upload_repo.storage {
         config::UploadRepoStorageConfig::Local => {
@@ -817,6 +792,12 @@ pub async fn init_dependencies(
             enable_dataset_env_vars_management: config.secrets_encryption.is_enabled(),
             allow_anonymous: config.auth.allow_anonymous,
             ..UIFeatureFlags::default()
+        },
+        webhooks: UIWebhooksConfiguration {
+            loopback_targets_only: webhooks_loopback_targets_only,
+        },
+        versioned_files: UIVersionedFilesConfiguration {
+            max_in_band_content_size_in_bytes: versioned_files_max_in_band_content_size_in_bytes,
         },
     });
     //

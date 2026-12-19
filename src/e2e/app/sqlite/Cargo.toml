@@ -33,7 +33,7 @@ kamu-cli-e2e-repo-tests = { workspace = true }
 kamu-node-e2e-common = { workspace = true }
 kamu-node-e2e-repo-tests = { workspace = true }
 
-dill = { version = "0.17", default-features = false }
+dill = { version = "0.18", default-features = false }
 indoc = "2"
 sqlx = { version = "0.9", default-features = false, features = [
     "macros",

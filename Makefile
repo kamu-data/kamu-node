@@ -23,7 +23,12 @@ fmt:
 ###############################################################################
 
 .PHONY: lint
-lint: lint-rustfmt lint-cargo-toml lint-repo lint-deps clippy
+lint: lint-rustfmt lint-cargo-toml lint-repo lint-harness lint-deps clippy
+
+
+.PHONY: lint-harness
+lint-harness:
+	python3 -m unittest discover -s scripts/agents/tests -t .
 
 
 .PHONY: lint-rustfmt

@@ -15,6 +15,136 @@ Recommendation: for ease of reading, use the following format:
 ### Fixed
 -->
 
+## [0.97.0] - 2026-12-10
+### Upstream [kamu `0.274.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.274.0)
+IaC Task System Stage 1 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource
+framework foundation and supervised background agents. Includes kamu `0.273.1`.
+- Resources (`VariableSet`, `SecretSet`, `Storage`) whose reconciliation or deletion is unfinished
+  are processed again each time the server starts: a resource left `Reconciling` or `Deleting` by a
+  crash is completed instead of staying stuck, and a transient reconciliation failure or a failed
+  cleanup is retried then, instead of waiting for the next apply or delete
+- The server keeps running when a background agent fails, panics or stops: the agent is logged and
+  restarted after a delay that grows with each consecutive failure, while the API and the other
+  agents keep working. Before, the whole server shut down. A task that panics is marked failed and
+  the next task runs
+- Prometheus metrics: per agent `background_agent_running`, `background_agent_restarts_total` by
+  reason and `background_agent_last_failure_timestamp_seconds`
+### Added
+- Config: `backgroundAgents.restartBackoff` (from 1s, doubling, up to 1m by default) sets the delay
+  before a failed background agent is restarted
+- Config: `backgroundAgents.shutdownTimeout` (default `10s`) bounds how long in-flight HTTP requests
+  and background agents get to finish on a shutdown
+### Changed
+- On SIGINT / SIGTERM (or the e2e shutdown route) the server stops accepting requests and gives
+  in-flight requests and background agents `backgroundAgents.shutdownTimeout` to finish, instead of
+  dropping the agents at once; a second signal exits immediately
+- Upgraded `dill` to `0.18`; outbox message dispatchers are registered as generic components
+- Minor dependency updates, aligned with kamu `0.274.0`
+### Fixed
+- On Postgres, a resource whose reconciliation fails on a database error now shows `Failed` (or
+  `Degraded`) with that error in its status. Before, it stayed `Reconciling`, and the log showed
+  only "current transaction is aborted" instead of the real cause
+- Flink transforms over large inputs no longer fail with "Heartbeat of TaskManager timed out" (Flink
+  engine v0.18.3)
+
+## [0.96.0] - 2026-11-23
+### Upstream [kamu `0.273.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.273.0)
+IaC Task System Stage 0 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): every change
+to a dataset's head is a compare-and-set, and ingest, transform, sync, compaction, reset and
+verification run as one job per dataset operation.
+- Upgrading (breaking) clears the history of tasks and flow runs, including pending manual runs.
+  Flow configurations and triggers are kept, and enabled flows are scheduled again on start
+- Concurrent changes to a dataset are no longer overwritten: a task or smart protocol push whose
+  dataset head moved fails with a head-moved conflict naming the expected and actual heads, and
+  tasks that fail this way are retried. `POST /ingest` returns 409 in this case
+- Tasks no longer retry failures that a retry cannot fix (diverged or missing remotes, denied
+  commits, invalid fetch steps or data, incompatible transform schemas, unknown engines, datasets
+  deleted after scheduling); network and other transient failures are still retried
+- Startup jobs and background agents act as the node itself: they pass every permission check, but
+  hold no account's signing key
+- A dataset the caller may not read is reported as not found by every operation, so a denial does
+  not reveal that a private dataset exists; a readable dataset the caller may not change fails with
+  the missing permission
+- Without `engine.maxConcurrency`, at most one engine per CPU core runs at a time
+- Transform flows run for an input with a single record or that only advanced its watermark, and
+  report `FlowDescriptionUpdateResultUpToDate` when there is nothing to do
+- Compaction keeps blocks that only set a watermark or source state when they cannot be merged, and
+  removes its temporary files when it ends
+- Setting a watermark keeps the polling source's progress, and datasets with the same fetch step no
+  longer share fetched data
+- `${{ env.NAME }}` in a polling source no longer expands templates found inside a variable's value,
+  and substituted values are no longer written to the debug log
+- Smart protocol: a push whose metadata unpacks to more than 256 MiB is rejected; a push or pull no
+  longer commits blocks whose data was not transferred; failed object downloads are retried
+- `POST /ingest` returns 400 for a derived dataset, for data that does not match the schema or does
+  not parse, and for an invalid `Content-Type`, instead of a server error
+- Transform, ingest and compaction runs no longer leave working files behind after success
+- Data types support a shorthand for optionality, e.g. `Float64?`
+- GraphQL (breaking): `FlowDescriptionUpdateResultUnknown` is removed from
+  `FlowDescriptionUpdateResult`
+- GraphQL: `setWatermark` can return `SetWatermarkCasFailed` with the expected and actual heads
+- GraphQL: `ResourceOwnerHandle.type` and `ResourceOwnerRefInput.type` fields, new `TypeRef` scalar
+- OpenAPI / config schema: `AccountID` and `DatasetID` schema types renamed to `AccountDid` and
+  `DatasetDid`
+### Added
+- Config: `protocol.smartTransferProtocol.uploadProgressInterval` (default `10s`) sets how often the
+  server asks a pushing client for upload progress; keep it below the idle timeout of load balancers
+### Changed
+- Dependency updates aligned with kamu `0.273.0`, including DataFusion 55.3, Arrow 59.3,
+  jsonwebtoken 12, jsonschema 0.63 and sqlx 0.9.1, whose `libsqlite3-sys` 0.40 fixes the bundled
+  SQLite advisory RUSTSEC-2026-0459
+### Fixed
+- Dataset dependency graph is updated as soon as a dataset's key blocks change (e.g. a new
+  `SetTransform`), not only on restart: the outbox dispatcher for dataset key block messages was
+  not registered, so these messages were dropped
+
+## [0.95.1] - 2026-11-05
+### Upstream [kamu `0.272.1`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.272.1)
+- Versioned files can be viewed and downloaded on nodes with local storage:
+  `VersionedFileEntry.contentUrl` returns a short-lived URL served by the node itself
+  (`GET /platform/file/download/{token}`), which works without request headers
+- GraphQL (breaking): `VersionedFileEntry.content` fails with an error coded `CONTENT_TOO_LARGE` for
+  files over the in-band limit. Use `contentUrl` for those
+- `/query` (breaking): commitment hashes and signatures are computed over RFC 8785 (JCS) canonical
+  JSON, as the ODF spec requires, so standard JCS clients can reproduce them. Commitments signed by
+  earlier versions fail `/verify`
+- GraphQL: `TransformInput.alias` returns the query alias the input has in `SetTransform`, not the
+  input dataset's alias, and inputs keep their order. Read the dataset alias from
+  `TransformInput.inputDataset`. Encoded metadata blocks (`encoded`, `blockByHashEncoded`) now match
+  the stored block
+### Added
+- `versionedFiles.maxInBandContentSizeInBytes` config (default 10 MiB) limits the size of files
+  returned in-band by `VersionedFileEntry.content`. `/ui-config` returns it as
+  `versionedFiles.maxInBandContentSizeInBytes`
+
+## [0.95.0] - 2026-11-02
+### Upstream [kamu `0.272.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.272.0)
+- GraphQL: `MetadataChain.blocks` takes an optional `filter` that selects blocks by event type and by
+  block hash prefix; `totalCount` and `pageInfo` count only the matching blocks
+- GraphQL: `DatasetMetadata.currentWatermark` accepts an optional `head` and returns the watermark as of
+  that block
+- GraphQL: `DatasetEnvVarsMut.createEnvVariable` adds a dataset environment variable or secret, and returns
+  `CreateDatasetEnvVarResultAlreadyExists` instead of overwriting an existing key
+- GraphQL (breaking): the enum taken by `DatasetMetadata.metadataProjection` is renamed from
+  `MetadataEventType` to `MetadataProjectionEventType`. `MetadataEventType` now lists every metadata event
+  type and is used by the `MetadataChain.blocks` filter
+- `/query` and `/verify` no longer fail with "Response signing is not enabled" on nodes without a signing
+  key. Only queries that request a `Proof` need the key
+- GraphQL: `AccountFlowRuns.listDatasetsWithFlow` includes datasets whose only flows are webhook
+  deliveries; `AccountFlowRuns.listFlows` returns no flows for an account without datasets, instead of the
+  flows of all accounts
+- Dataset environment variables: invalid keys, empty or too long values, and too many entries are
+  reported as typed results instead of "Internal error"; variables with keys the current naming rules
+  reject no longer block editing the others; concurrent edits no longer silently overwrite each other
+### Added
+- `/ui-config` returns `webhooks.loopbackTargetsOnly`, so the Web UI validates webhook target URLs by the
+  same rule as the node (always `false` in the API server)
+### Changed
+- Minor dependency updates, aligned with kamu-cli; e2e test macros use `syn` 3
+- `cargo deny`: `axum`, `hyper` and `rustls` are denied in multiple versions; dropped the `OpenSSL`
+  license and the `ring` license clarification; ignored the `crypto-bigint` 0.5 advisory
+  (RUSTSEC-2026-0387), pulled in via `alloy`, until an `alloy` release moves off it
+
 ## [0.94.0] - 2026-10-22
 ### Upstream [kamu `0.271.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.271.0)
 - Updated to ODF spec v0.42.1

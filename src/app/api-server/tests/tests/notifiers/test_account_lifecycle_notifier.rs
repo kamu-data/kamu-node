@@ -20,7 +20,7 @@ use kamu_accounts::{
     MESSAGE_PRODUCER_KAMU_ACCOUNTS_SERVICE,
 };
 use kamu_api_server::{AccountLifecycleNotifier, EmailSubjectAccountLifecycle};
-use messaging_outbox::{Outbox, OutboxExt, OutboxImmediateImpl, register_message_dispatcher};
+use messaging_outbox::{MessageDispatcherT, Outbox, OutboxExt, OutboxImmediateImpl};
 use pretty_assertions::assert_eq;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -132,10 +132,7 @@ impl AccountLifecycleNotifierHarness {
             .bind::<dyn Outbox, OutboxImmediateImpl>()
             .add::<FakeEmailSender>();
 
-        register_message_dispatcher::<AccountLifecycleMessage>(
-            &mut b,
-            MESSAGE_PRODUCER_KAMU_ACCOUNTS_SERVICE,
-        );
+        b.add::<MessageDispatcherT<AccountLifecycleMessage>>();
 
         let catalog = b.build();
         let outbox = catalog.get_one().unwrap();
