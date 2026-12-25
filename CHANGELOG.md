@@ -15,6 +15,18 @@ Recommendation: for ease of reading, use the following format:
 ### Fixed
 -->
 
+## [0.98.0] - 2026-12-25
+### Upstream [kamu `0.275.1`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.275.1)
+- The core now always follows the multi-tenant design: every dataset belongs to an account.
+  As a result, some errors and messages that used to show only the dataset name may now show it
+  as `<account_name>/<dataset_name>`, even in single-tenant workspaces
+- GraphQL (breaking): `Dataset.alias` always includes the account name. In single-tenant workspaces
+  it used to be only the dataset name
+- GraphQL: `CreateDatasetResultNameCollision.accountName` is never null, including in single-tenant
+  workspaces
+- REST API: the OpenAPI schema of `GET /datasets/{id}` marks `owner` and its `accountId` as
+  required. The endpoint already returned both
+
 ## [0.97.0] - 2026-12-10
 ### Upstream [kamu `0.274.0`](https://github.com/kamu-data/kamu-cli/releases/tag/v0.274.0)
 IaC Task System Stage 1 ([#348](https://github.com/kamu-data/kamu-node/issues/348)): the resource
